@@ -1,20 +1,51 @@
 ---
 import Base from "@/src/layouts/Base.astro";
 import ProjectCard from "@/src/components/ProjectCard.astro";
+import Section from "@/src/components/Section.astro";
 import { projects } from "@/src/data/projects";
 
 // Active projects first, keeping the listed order within each group.
-const sortedProjects = [...projects].sort(
-  (a, b) => Number(a.inactive) - Number(b.inactive),
-);
+const mainProjects = projects
+  .filter((project) => !project.earlier)
+  .sort((a, b) => Number(a.inactive) - Number(b.inactive));
+const earlierProjects = projects.filter((project) => project.earlier);
 ---
-<Base title="Projects" description="Projects that Arthur Henry has worked on.">
-  <div class="flex flex-col space-y-4">
+<Base
+  title="Projects"
+  description="Projects Arthur Henry has built, from full-stack FastAPI apps on AWS to native iOS and React web apps."
+>
+  <div class="flex flex-col gap-12">
     <main>
       <h1 class="page-title">Projects</h1>
-      <div class="space-y-8">
-        {sortedProjects.map((project) => <ProjectCard {...project} />)}
+      <div class="space-y-4">
+        {mainProjects.map((project) => <ProjectCard {...project} />)}
       </div>
     </main>
+    <Section title="Earlier">
+      <ul class="divide-y divide-line">
+        {
+          earlierProjects.map(({ name, link, about, year }) => (
+            <li class="flex items-baseline justify-between gap-4 py-3">
+              <div>
+                {link ? (
+                  <a
+                    class="section-list-link font-semibold"
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {name}
+                  </a>
+                ) : (
+                  <span class="font-semibold">{name}</span>
+                )}
+                <span class="text-muted"> · {about}</span>
+              </div>
+              <span class="shrink-0 text-sm text-muted">{year}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
   </div>
 </Base>

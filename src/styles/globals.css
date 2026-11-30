@@ -2,32 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Palette: neutrals with navy. Light mode is beige paper with near-black ink;
+ * dark mode, used when the visitor's system asks for it, is near-black with
+ * beige text. Values are RGB triplets so Tailwind can apply opacity.
+ */
 @layer base {
+  :root {
+    color-scheme: light;
+    --color-page: 244 240 232; /* beige #F4F0E8 */
+    --color-surface: 251 249 245; /* off-white #FBF9F5 */
+    --color-ink: 20 24 31; /* near-black #14181F */
+    --color-muted: 86 93 106; /* gray #565D6A */
+    --color-line: 217 210 197; /* warm gray #D9D2C5 */
+    --color-accent: 30 47 79; /* navy #1E2F4F */
+    --color-accent-soft: 226 230 237; /* navy tint #E2E6ED */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --color-page: 11 14 20; /* navy-black #0B0E14 */
+      --color-surface: 18 23 34; /* #121722 */
+      --color-ink: 237 232 223; /* beige-white #EDE8DF */
+      --color-muted: 156 162 174; /* gray #9CA2AE */
+      --color-line: 39 46 61; /* #272E3D */
+      --color-accent: 151 172 211; /* light navy #97ACD3 */
+      --color-accent-soft: 28 36 54; /* #1C2436 */
+    }
+  }
+
   body {
-    @apply bg-white text-black dark:bg-black dark:text-white leading-[1.6];
+    @apply bg-page text-ink leading-[1.6] antialiased;
     font-family: "Archivo Variable", sans-serif;
     font-style: normal;
   }
 
-  a:focus-visible, button:focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-current;
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-accent text-page;
   }
 }
 
 .page-title {
-  @apply text-3xl font-semibold tracking-tight text-black dark:text-white mb-6;
+  @apply text-3xl font-semibold tracking-tight text-ink mb-6;
 }
 
 .section-secondary-header {
-  @apply font-semibold text-2xl text-black dark:text-white pb-3;
+  @apply font-semibold text-2xl text-ink pb-3;
 }
 
 .section-list {
-  @apply list-disc px-6 py-2 text-black dark:text-white space-y-2;
+  @apply list-disc marker:text-muted px-6 py-2 space-y-2;
 }
 
 .section-list-link {
-  @apply underline underline-offset-4 hover:decoration-2;
+  @apply underline underline-offset-4 decoration-accent/40 hover:decoration-accent hover:decoration-2;
 }
 
 .hero {
@@ -35,13 +69,25 @@
 }
 
 .quote {
-  @apply w-full text-black dark:text-white text-left space-y-2;
+  @apply w-full text-left space-y-2 border-l-2 border-accent pl-4;
 }
 
-.project-container {
- @apply rounded-lg space-y-2 bg-white dark:bg-black;
+.card {
+  @apply rounded-xl border border-line bg-surface p-5;
+}
+
+.tag {
+  @apply inline-flex items-center rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent;
+}
+
+.button-primary {
+  @apply inline-flex items-center gap-1 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-page transition-opacity hover:opacity-90 motion-reduce:transition-none;
+}
+
+.button-secondary {
+  @apply inline-flex items-center gap-1 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent motion-reduce:transition-none;
 }
 
 .project-demo-link {
-  @apply inline-flex space-x-1 text-sm text-black dark:text-white items-center underline underline-offset-4 hover:decoration-2;
+  @apply inline-flex space-x-1 text-sm text-accent items-center underline underline-offset-4 decoration-accent/40 hover:decoration-accent hover:decoration-2;
 }

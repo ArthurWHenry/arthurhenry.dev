@@ -3,35 +3,48 @@ import Base from "@/src/layouts/Base.astro";
 import Section from "@/src/components/Section.astro";
 import SectionLink from "@/src/components/SectionLink.astro";
 ---
-<Base title="About" description="Additional information about Arthur Henry.">
-  <div class="flex flex-col gap-10 md:gap-12">
+<Base
+  title="About"
+  description="About Arthur Henry, a software engineer in Miami working across the stack."
+>
+  <div class="flex flex-col gap-12">
     <main>
       <h1 class="page-title">About me</h1>
-      <div class="space-y-3 text-black dark:text-white">
+      <div class="space-y-4">
         <p>
-          Hey, I'm Arthur! I'm a Software Engineer from Miami. I graduated with
-          a <b>Bachelor's in Computer Science from the University of Central Florida</b>.
+          Hey, I'm Arthur! I'm a software engineer in Miami with a <b
+            >Bachelor's in Computer Science from the University of Central
+            Florida</b
+          >.
         </p>
         <p>
-          Currently, I'm a frontend engineer at American Express. Using <b>React</b> to build dynamic and reliable applications. Working with React
-          throughout the past 7 years has been one of the most rewarding
-          experiences in my personal and professional career.
+          I'm on the Banking Servicing team at <b>American Express</b>, where I
+          build the internal tool our customer care representatives use to help
+          banking customers. Before that, I spent three years at <b>Nielsen</b> on Nielsen
+          One Content and Nielsen Content Ratings, where I built a
+          B2B dashboard for Nielsen's business clients.
         </p>
         <p>
-          Looking into the future, I want to start working with more backend
-          technologies to make myself versatile. So, I've been working with
-          languages like <b>Java</b>, <b>Python</b>, and <b>SQL</b> during my own
-          time and taking up work at Nieslen to gain hands-on experience.
+          I came up as a frontend engineer, and I've been building websites
+          since high school. Over the last few years I've moved further down the
+          stack: shipping <b>Java</b> services and end-to-end test suites at
+          work, and building <b>Python</b> and <b>FastAPI</b> backends of my
+          own, like <a href="https://askrafi.ai/" class="section-list-link" target="_blank" rel="noopener noreferrer">Ask Rafi</a>, which runs on AWS.
         </p>
         <p>
-          I created this website so to share some aspects of my life with the
-          world. You can check out the <a href="/projects" class="section-list-link">projects</a> page for some of the things I've worked on.
+          Lately I'm most interested in how AI agents fit into everyday
+          engineering, so I've been building agent skills and shared context
+          that help my team work faster.
+        </p>
+        <p>
+          You can see what I've built on the <a href="/projects" class="section-list-link">projects</a> page.
         </p>
       </div>
     </main>
     <Section title="What I'm doing now">
       <ul class="section-list">
-        <li>Learning <SectionLink href="https://www.python.org/" text="Python" /></li>
+        <li>Building <SectionLink href="https://askrafi.ai/" text="Ask Rafi" /></li>
+        <li>Going deeper on <SectionLink href="https://www.python.org/" text="Python" /></li>
         <li>Building skills for agents</li>
         <li>
           Reading <i>The Idiot</i> by <SectionLink
@@ -86,5 +99,13 @@ import SectionLink from "@/src/components/SectionLink.astro";
         </li>
       </ul>
     </Section>
+    <figure class="quote">
+      <blockquote>
+        <p>
+          “Sometimes what you don’t do is just as important as what you do.”
+        </p>
+      </blockquote>
+      <figcaption class="text-sm text-muted">— Greg McKeown</figcaption>
+    </figure>
   </div>
 </Base>

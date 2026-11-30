@@ -1,11 +1,12 @@
 ---
 interface Props {
   title: string;
+  id?: string;
 }
 
-const { title } = Astro.props;
+const { title, id } = Astro.props;
 ---
-<div class="divide-y divide-black dark:divide-white">
-  <h2 class="section-secondary-header">{title}</h2>
+<section id={id} class="scroll-mt-8">
+  <h2 class="section-secondary-header border-b border-line mb-4">{title}</h2>
   <div><slot /></div>
-</div>
+</section>
