@@ -4,91 +4,53 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website for Arthur Henry (arthurhenry.dev), built with Next.js 15, TypeScript, and TailwindCSS. The site showcases projects, provides information about Arthur, and displays recommendations from colleagues.
+This is a personal portfolio website for Arthur Henry (arthurhenry.dev), built with Astro, TypeScript, and TailwindCSS. It is a fully static site deployed on Cloudflare Pages. The site showcases projects, provides information about Arthur, and displays recommendations from colleagues.
 
 ## Development Commands
 
-### Essential Commands
-- `npm run dev` - Start development server with Turbopack (opens on http://localhost:3000)
-- `npm run build` - Build production bundle
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
+- `npm run dev` - Start the dev server (http://localhost:4321)
+- `npm run build` - Build the static site into `dist/`
+- `npm run preview` - Serve the built `dist/` locally
+- `npm run check` - Type-check `.astro` and `.ts` files with `astro check`
 
 ## Architecture
 
 ### Tech Stack
-- **Framework**: Next.js 15.5.3 (Pages Router)
-- **Language**: TypeScript 5.0.4
-- **Styling**: TailwindCSS 3.3.1 with custom dark mode implementation
-- **SEO**: next-seo for metadata management
-- **Analytics**: Vercel Speed Insights
-- **Markdown**: gray-matter + remark for content processing
+- **Framework**: Astro 7 (static output, `build.format: "file"` so pages are `about.html`, served at `/about`)
+- **Language**: TypeScript (strict, via `astro/tsconfigs/strict`)
+- **Styling**: TailwindCSS 3.3 through PostCSS (`postcss.config.mjs`, `tailwind.config.mjs`), dark mode via the `dark` class
+- **Font**: Archivo variable font from Fontsource (`@fontsource-variable/archivo`)
+- **Images**: `astro:assets` `<Image>` (the portrait lives in `src/assets/`)
 
 ### Project Structure
 
 ```
 /src
-  /components     - React components (each with component.tsx and index.ts barrel export)
-    /card         - Project cards
-    /footer       - Site footer
-    /layout       - Main layout wrapper with theme management
-    /navigation   - Site navigation
-    /section      - Section containers
-  /pages         - Next.js pages (index, about, projects)
-    _app.tsx     - App wrapper with SEO and font configuration
-  /resources     - Static data (recommendations, songs)
-  /styles        - Global CSS
+  /assets        - Images processed by astro:assets
+  /components    - Astro components (Navigation, Footer, Section, SectionLink, ProjectCard, Recommendation, icons/)
+  /data          - Static data (projects, recommendations)
+  /layouts       - Base.astro: html/head, SEO meta tags, header, nav and footer
+  /pages         - index, about, projects, 404
+  /styles        - Global CSS (Tailwind layers and custom classes)
   /types         - TypeScript type definitions
-/lib             - Utility functions (posts, API, markdown processing)
-/public          - Static assets (images)
+/public          - Files copied as-is (favicon.ico)
 ```
 
 ### Key Patterns
 
-**Component Architecture**: All components follow a consistent pattern:
-- `component.tsx` contains the component implementation
-- `index.ts` provides barrel exports for cleaner imports
-- Components are imported via `@/src/components` path alias
+- **Layout and SEO**: every page renders inside `src/layouts/Base.astro`, passing `title` and an optional `description`. Base sets the Open Graph and description tags.
+- **Theme**: the site is dark only; `<html class="dark">` is set in Base. There is no theme toggle.
+- **Navigation**: the active link comes from `Astro.url.pathname`.
+- **Client JavaScript**: none, except the small inline script in `Recommendation.astro` that toggles "Read more / Read less". Prefer plain Astro markup; add a framework island only if something truly needs it.
+- **Path alias**: `@/*` maps to the repository root (e.g. `@/src/components/Footer.astro`).
 
-**Theme Management**: The Layout component (`src/components/layout/component.tsx`) manages dark/light theme:
-- Theme state persisted to localStorage as "Arthur.Henry.theme"
-- Uses Tailwind's `dark:` variants for styling
-- Default theme is "dark"
-- Theme applied via `dark` class on `document.documentElement`
+### Data
 
-**Path Aliases**: The project uses `@/*` for root-level imports (configured in tsconfig.json):
-- `@/src/components` for components
-- `@/public` for assets
-- `@/lib` for utilities
-
-**Pages Router**: This project uses Next.js Pages Router (not App Router):
-- Pages are in `/src/pages/`
-- No `/app` directory
-- Custom `_app.tsx` for global configuration
-
-### Data Management
-
-**Static Data**: Projects and recommendations are defined as static arrays in source files:
-- Projects: Defined inline in `src/pages/projects.tsx`
-- Recommendations: Exported from `src/resources/index.ts`
-- Songs: Exported from `src/resources/index.ts`
-
-**Blog Posts**: The site has infrastructure for markdown blog posts via gray-matter:
-- Expected location: `_posts/` directory (currently empty)
-- Helper functions in `/lib/posts.ts` for reading and parsing markdown
-- Posts include frontmatter metadata (date, title, etc.)
-
-### Styling
-
-- **TailwindCSS** for utility-first styling
-- Dark mode enabled via `darkMode: "class"` in tailwind.config.js
-- Custom utility classes defined in global CSS
-- Custom Tailwind extensions for 128 (32rem) heights/widths
+- Projects: `src/data/projects.ts` (sorted active first on the projects page)
+- Recommendations: `src/data/recommendations.ts`
 
 ## Important Notes
 
-- The site uses the Inter font from Google Fonts, loaded via `next/font`
-- SEO configuration is centralized in `next-seo.config.js`
-- Project recently migrated from Yarn to npm (see recent commits)
-- Recently upgraded to Next.js 15 (see recent commits)
-- No test suite is currently configured
+- Astro requires Node 22.23.4 or newer; `.nvmrc` is set to `22`.
+- Cloudflare Pages must build with `npm run build` and serve `dist`.
+- No test suite is currently configured.

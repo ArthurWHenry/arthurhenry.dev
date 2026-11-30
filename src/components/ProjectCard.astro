@@ -1,0 +1,46 @@
+---
+import ExternalLinkIcon from "@/src/components/icons/ExternalLinkIcon.astro";
+import type { ProjectProps } from "@/src/types";
+
+type Props = ProjectProps;
+
+const { about, inactive, link, name, uses, year } = Astro.props;
+---
+<article class="project-container">
+  <h2 class="font-semibold text-xl text-black dark:text-white">{name}</h2>
+  <div class="flex space-x-2 justify-start items-center">
+    <span class="text-black dark:text-white text-xs">{year}</span>
+    <div
+      class:list={[
+        inactive
+          ? "bg-neutral-100 text-neutral-600 dark:bg-neutral-900 dark:text-neutral-400"
+          : "bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200",
+        "inline-flex items-center rounded-md px-2 py-1",
+      ]}
+    >
+      <span class="text-xs">{inactive ? "inactive" : "active"}</span>
+    </div>
+  </div>
+  <div>
+    <p class="text-black dark:text-white text-base">{about}</p>
+    <div class="flex flex-wrap gap-x-3 gap-y-1 pt-2">
+      {
+        uses.map((use) => (
+          <div>
+            <span class="text-sm text-black dark:text-white">{use}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div>
+    {
+      link && link.length > 1 && (
+        <a class="project-demo-link" href={link} target="_blank">
+          <span>Demo</span>
+          <ExternalLinkIcon />
+        </a>
+      )
+    }
+  </div>
+</article>

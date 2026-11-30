@@ -1,13 +1,6 @@
-import Head from "next/head";
-import { NextSeo } from "next-seo";
+import type { ProjectProps } from "@/src/types";
 
-// Components
-import { Layout, Project } from "@/src/components";
-
-// Types
-import { ProjectProps } from "@/src/types";
-
-const projects: ProjectProps[] = [
+export const projects: ProjectProps[] = [
   {
     name: "Coffee Logger",
     inactive: true,
@@ -69,36 +62,3 @@ const projects: ProjectProps[] = [
     year: 2017,
   },
 ];
-
-export default function Projects(): React.ReactElement<any> {
-  return (
-    <>
-      <NextSeo
-        title="Projects"
-        description="Projects that Arthur Henry has worked on."
-      />
-      <Layout>
-        <div className="flex flex-col space-y-4">
-          <Head>
-            <title>Projects</title>
-          </Head>
-          <main>
-            <h1 className="page-title">Projects</h1>
-            <div className="space-y-8">
-              {[...projects]
-                .sort(
-                  (a: ProjectProps, b: ProjectProps): number =>
-                    Number(a.inactive) - Number(b.inactive)
-                )
-                .map(
-                  (project: ProjectProps): React.ReactElement<any> => (
-                    <Project key={project.name} {...project} />
-                  )
-                )}
-            </div>
-          </main>
-        </div>
-      </Layout>
-    </>
-  );
-}

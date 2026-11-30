@@ -1,4 +1,4 @@
-import { RecommendationProps } from "../types";
+import type { RecommendationProps } from "@/src/types";
 
 export const recommendations: RecommendationProps[] = [
   {

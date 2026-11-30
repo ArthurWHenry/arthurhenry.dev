@@ -1,0 +1,90 @@
+---
+import Base from "@/src/layouts/Base.astro";
+import Section from "@/src/components/Section.astro";
+import SectionLink from "@/src/components/SectionLink.astro";
+---
+<Base title="About" description="Additional information about Arthur Henry.">
+  <div class="flex flex-col gap-10 md:gap-12">
+    <main>
+      <h1 class="page-title">About me</h1>
+      <div class="space-y-3 text-black dark:text-white">
+        <p>
+          Hey, I'm Arthur! I'm a Software Engineer from Miami. I graduated with
+          a <b>Bachelor's in Computer Science from the University of Central Florida</b>.
+        </p>
+        <p>
+          Currently, I'm a frontend engineer at American Express. Using <b>React</b> to build dynamic and reliable applications. Working with React
+          throughout the past 7 years has been one of the most rewarding
+          experiences in my personal and professional career.
+        </p>
+        <p>
+          Looking into the future, I want to start working with more backend
+          technologies to make myself versatile. So, I've been working with
+          languages like <b>Java</b>, <b>Python</b>, and <b>SQL</b> during my own
+          time and taking up work at Nieslen to gain hands-on experience.
+        </p>
+        <p>
+          I created this website so to share some aspects of my life with the
+          world. You can check out the <a href="/projects" class="section-list-link">projects</a> page for some of the things I've worked on.
+        </p>
+      </div>
+    </main>
+    <Section title="What I'm doing now">
+      <ul class="section-list">
+        <li>Learning <SectionLink href="https://www.python.org/" text="Python" /></li>
+        <li>Building skills for agents</li>
+        <li>
+          Reading <i>The Idiot</i> by <SectionLink
+            href="https://en.wikipedia.org/wiki/Elif_Batuman"
+            text="Elif Batuman"
+          />
+        </li>
+        <li>
+          Binging <SectionLink href="https://bigthink.com/" text="Big Think" /> videos on YouTube
+        </li>
+        <li>J'étudie le français</li>
+      </ul>
+    </Section>
+    <Section title="Random facts">
+      <ul class="section-list">
+        <li>I've been playing volleyball for almost 10 years</li>
+        <li>I enjoy reading books about personal development</li>
+        <li>I started building websites my sophomore year of high school</li>
+      </ul>
+    </Section>
+    <Section title="Tools">
+      <ul class="section-list">
+        <li>
+          This website is hosted on <SectionLink
+            href="https://pages.cloudflare.com/"
+            text="Cloudflare Pages"
+          /> and is built with <SectionLink href="https://astro.build/" text="Astro" />
+        </li>
+        <li>
+          <b>Coding:</b> <SectionLink
+            href="https://code.visualstudio.com/"
+            text="Visual Studio Code"
+          /> with <SectionLink
+            href="https://github.com/rebelot/kanagawa.nvim/"
+            text="Kanagawa Theme"
+          /> and <SectionLink
+            href="https://philpl.gumroad.com/l/dank-mono/"
+            text="Dank Mono Font"
+          />
+        </li>
+        <li>
+          <b>Terminal:</b> <SectionLink href="https://iterm2.com/" text="iTerm2" />
+        </li>
+        <li>
+          <b>Productivity and Notes:</b> <SectionLink
+            href="https://www.notion.so/"
+            text="Notion"
+          />
+        </li>
+        <li>
+          <b>Music:</b> <SectionLink href="https://music.apple.com/" text="Apple Music" />
+        </li>
+      </ul>
+    </Section>
+  </div>
+</Base>

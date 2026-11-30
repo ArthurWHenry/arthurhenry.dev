@@ -1,0 +1,52 @@
+---
+import type { RecommendationProps } from "@/src/types";
+
+type Props = RecommendationProps;
+
+const { body, name, title } = Astro.props;
+const [firstParagraph, secondParagraph, ...restOfBody] = body;
+---
+<div class="rounded-lg bg-white dark:bg-black" data-recommendation>
+  <div class="flex flex-col">
+    <span class="font-semibold text-black dark:text-white">{name}</span>
+    <span class="text-black dark:text-white">{title}</span>
+  </div>
+  <div class="space-y-3 pt-2">
+    <p class="text-black dark:text-white">{firstParagraph}</p>
+    <p class="text-black dark:text-white">{secondParagraph}</p>
+    {
+      restOfBody.map((paragraph) => (
+        <p class="text-black dark:text-white" data-more hidden>
+          {paragraph}
+        </p>
+      ))
+    }
+  </div>
+  <button
+    type="button"
+    class="text-black dark:text-white underline underline-offset-4 hover:decoration-2 mt-2"
+    aria-expanded="false"
+    data-toggle
+  >
+    Read more
+  </button>
+</div>
+
+<script>
+  // The site's only client-side behaviour: show or hide the rest of a
+  // recommendation. Astro bundles this once per page, with no framework.
+  document
+    .querySelectorAll<HTMLElement>("[data-recommendation]")
+    .forEach((card) => {
+      const toggle = card.querySelector<HTMLButtonElement>("[data-toggle]");
+      const extra = card.querySelectorAll<HTMLElement>("[data-more]");
+      toggle?.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.textContent = expanded ? "Read less" : "Read more";
+        extra.forEach((paragraph) => {
+          paragraph.hidden = !expanded;
+        });
+      });
+    });
+</script>

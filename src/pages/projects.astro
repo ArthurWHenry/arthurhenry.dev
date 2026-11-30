@@ -1,0 +1,20 @@
+---
+import Base from "@/src/layouts/Base.astro";
+import ProjectCard from "@/src/components/ProjectCard.astro";
+import { projects } from "@/src/data/projects";
+
+// Active projects first, keeping the listed order within each group.
+const sortedProjects = [...projects].sort(
+  (a, b) => Number(a.inactive) - Number(b.inactive),
+);
+---
+<Base title="Projects" description="Projects that Arthur Henry has worked on.">
+  <div class="flex flex-col space-y-4">
+    <main>
+      <h1 class="page-title">Projects</h1>
+      <div class="space-y-8">
+        {sortedProjects.map((project) => <ProjectCard {...project} />)}
+      </div>
+    </main>
+  </div>
+</Base>
