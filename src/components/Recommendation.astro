@@ -6,17 +6,17 @@ type Props = RecommendationProps;
 const { body, name, title } = Astro.props;
 const [firstParagraph, secondParagraph, ...restOfBody] = body;
 ---
-<div class="rounded-lg bg-white dark:bg-black" data-recommendation>
+<div class="card" data-recommendation>
   <div class="flex flex-col">
-    <span class="font-semibold text-black dark:text-white">{name}</span>
-    <span class="text-black dark:text-white">{title}</span>
+    <span class="font-semibold text-ink">{name}</span>
+    <span class="text-sm text-muted">{title}</span>
   </div>
   <div class="space-y-3 pt-2">
-    <p class="text-black dark:text-white">{firstParagraph}</p>
-    <p class="text-black dark:text-white">{secondParagraph}</p>
+    <p class="text-ink">{firstParagraph}</p>
+    <p class="text-ink">{secondParagraph}</p>
     {
       restOfBody.map((paragraph) => (
-        <p class="text-black dark:text-white" data-more hidden>
+        <p class="text-ink" data-more hidden>
           {paragraph}
         </p>
       ))
@@ -24,7 +24,7 @@ const [firstParagraph, secondParagraph, ...restOfBody] = body;
   </div>
   <button
     type="button"
-    class="text-black dark:text-white underline underline-offset-4 hover:decoration-2 mt-2"
+    class="section-list-link text-accent mt-2"
     aria-expanded="false"
     data-toggle
   >

@@ -27,9 +27,9 @@ const pathname =
           <a
             class:list={[
               isActive
-                ? "border-black dark:border-white"
-                : "border-transparent hover:border-black dark:hover:border-white",
-              "border-b-2 text-black dark:text-white transition-colors duration-150 motion-reduce:transition-none flex items-center space-x-1 py-1",
+                ? "border-accent text-accent"
+                : "border-transparent text-ink hover:border-line",
+              "border-b-2 transition-colors duration-150 motion-reduce:transition-none flex items-center space-x-1 py-1",
             ]}
             aria-current={isActive ? "page" : undefined}
             target={target ?? "_self"}

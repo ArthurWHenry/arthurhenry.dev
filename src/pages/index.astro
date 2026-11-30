@@ -2,62 +2,89 @@
 import { Image } from "astro:assets";
 
 import Base from "@/src/layouts/Base.astro";
+import ExperienceItem from "@/src/components/ExperienceItem.astro";
+import ProjectCard from "@/src/components/ProjectCard.astro";
 import Recommendation from "@/src/components/Recommendation.astro";
 import Section from "@/src/components/Section.astro";
+import { experience, skills } from "@/src/data/experience";
+import { projects } from "@/src/data/projects";
 import { recommendations } from "@/src/data/recommendations";
 import portrait from "@/src/assets/Portrait.jpeg";
+
+const featuredProjects = projects.filter((project) => !project.inactive);
 ---
 <Base
   title="Home"
-  description="Landing page for Arthur Henry's personal website."
+  description="Arthur Henry is a software engineer at American Express building banking products with React and TypeScript, and full-stack apps with Python and FastAPI."
 >
-  <div class="flex flex-col gap-10 md:gap-12">
+  <div class="flex flex-col gap-12 md:gap-14">
     <main class="hero">
-      <div class="min-w-0 flex-1 flex flex-col space-y-4 md:text-left">
+      <div class="min-w-0 flex-1 flex flex-col space-y-4">
         <h1
-          class="font-semibold text-[2rem] md:text-[2.5rem] leading-tight tracking-tight text-black dark:text-white"
+          class="font-semibold text-[2rem] md:text-[2.5rem] leading-tight tracking-tight text-ink"
         >
           Hey, I'm Arthur!
         </h1>
+        <p class="text-lg">
+          I'm a software engineer at <b>American Express</b>, building the
+          servicing experience for its consumer banking products.
+        </p>
         <p>
-          I’m a software engineer building web applications with React and
-          TypeScript.
+          For five years I've shipped production web apps with <b>React</b> and
+          <b>TypeScript</b>. Now I build across the stack, with <b>Python</b>,
+          <b>FastAPI</b>, <b>Java</b> and <b>SQL</b> behind the interfaces.
         </p>
-        <p class="text-black dark:text-white">
-          Whether I'm working out at the gym, working on personal projects, or
-          diving into the beauty of the French language, my days are a mix of
-          passion and purpose.
+        <p class="text-muted">
+          Based in Miami. Off the clock, you'll find me at the gym, studying
+          French or deep in a book.
         </p>
-        <p class="text-black dark:text-white">
-          Music is my soundtrack, books are my escape, and long walks are my
-          therapy.
-        </p>
-        <a href="/projects" class="section-list-link self-start font-semibold">
-          View projects <span aria-hidden="true">→</span>
-        </a>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#experience" class="button-primary">See my experience</a>
+          <a href="/projects" class="button-secondary">
+            View projects <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
       <div class="w-28 md:w-52 shrink-0">
         <Image
           src={portrait}
           alt="Portrait of Arthur Henry."
-          class="rounded-lg"
+          class="rounded-xl border border-line"
           widths={[224, portrait.width]}
           sizes="(min-width: 768px) 208px, 112px"
         />
       </div>
     </main>
-    <figure class="quote">
-      <blockquote>
-        <p>
-          “Sometimes what you don’t do is just as important as what you do.”
-        </p>
-      </blockquote>
-      <figcaption class="text-sm text-neutral-600 dark:text-neutral-400">
-        — Greg McKeown
-      </figcaption>
-    </figure>
+
+    <Section title="Experience" id="experience">
+      <div class="space-y-4">
+        {experience.map((job) => <ExperienceItem {...job} />)}
+      </div>
+      <dl class="mt-6 space-y-3">
+        {
+          skills.map(({ label, items }) => (
+            <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+              <dt class="w-48 shrink-0 text-sm font-semibold text-muted">
+                {label}
+              </dt>
+              <dd class="text-sm">{items.join(", ")}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Section>
+
+    <Section title="Recent projects">
+      <div class="space-y-4">
+        {featuredProjects.map((project) => <ProjectCard {...project} />)}
+      </div>
+      <a href="/projects" class="section-list-link mt-4 inline-block font-semibold">
+        All projects <span aria-hidden="true">→</span>
+      </a>
+    </Section>
+
     <Section title="Recommendations">
-      <div class="space-y-8 mt-4">
+      <div class="space-y-4">
         {
           recommendations.map((recommendation) => (
             <Recommendation {...recommendation} />
