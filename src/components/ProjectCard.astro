@@ -1,41 +1,32 @@
 ---
-import ExternalLinkIcon from "@/src/components/icons/ExternalLinkIcon.astro";
 import type { ProjectProps } from "@/src/types";
 
 type Props = ProjectProps;
 
 const { about, inactive, inProgress, link, name, uses, year } = Astro.props;
-const status = inProgress ? "in progress" : inactive ? "inactive" : "active";
+const status = inProgress ? "In progress" : inactive ? "Inactive" : "Active";
 ---
-<article class="card space-y-3">
-  <div class="flex items-start justify-between gap-4">
-    <h3 class="font-semibold text-xl text-ink">{name}</h3>
-    <div class="flex shrink-0 items-center gap-2 pt-1">
-      <span class="text-xs text-muted">{year}</span>
-      <span
-        class:list={[
-          inactive ? "text-muted border-line" : "text-accent border-accent/40",
-          "inline-flex items-center rounded-md border px-2 py-0.5 text-xs",
-        ]}
-      >
-        {status}
-      </span>
-    </div>
-  </div>
-  <p>{about}</p>
-  <ul class="flex flex-wrap gap-2" aria-label="Technologies">
-    {uses.map((use) => <li class="tag">{use}</li>)}
+<article class="flex h-full flex-col gap-5 border border-line bg-page p-8 md:p-10">
+  <p class="eyebrow flex items-center gap-3">
+    <span>{year}</span>
+    <span aria-hidden="true" class="h-px w-6 bg-line"></span>
+    <span class:list={[!inactive && "text-ink"]}>{status}</span>
+  </p>
+  <h3 class="text-3xl">{name}</h3>
+  <p class="text-muted">{about}</p>
+  <ul class="tech-list" aria-label="Technologies">
+    {uses.map((use) => <li>{use}</li>)}
   </ul>
   {
     link && (
       <a
-        class="project-demo-link"
+        class="arrow-link mt-auto pt-2"
         href={link}
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span>Visit</span>
-        <ExternalLinkIcon />
+        Visit site <span aria-hidden="true">→</span>
+        <span class="sr-only">(opens in a new tab)</span>
       </a>
     )
   }

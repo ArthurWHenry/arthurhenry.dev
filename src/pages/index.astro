@@ -6,6 +6,8 @@ import ExperienceItem from "@/src/components/ExperienceItem.astro";
 import ProjectCard from "@/src/components/ProjectCard.astro";
 import Recommendation from "@/src/components/Recommendation.astro";
 import Section from "@/src/components/Section.astro";
+import SectionLink from "@/src/components/SectionLink.astro";
+import LinkedInIcon from "@/src/components/icons/LinkedInIcon.astro";
 import { experience, skills } from "@/src/data/experience";
 import { projects } from "@/src/data/projects";
 import { recommendations } from "@/src/data/recommendations";
@@ -14,77 +16,185 @@ import portrait from "@/src/assets/Portrait.jpeg";
 const featuredProjects = projects.filter((project) => !project.inactive);
 ---
 <Base
-  title="Home"
+  title="Arthur Henry"
   description="Arthur Henry is a software engineer at American Express building banking products with React and TypeScript, and full-stack apps with Python and FastAPI."
 >
-  <div class="flex flex-col gap-12 md:gap-14">
-    <main class="hero">
-      <div class="min-w-0 flex-1 flex flex-col space-y-4">
-        <h1
-          class="font-semibold text-[2rem] md:text-[2.5rem] leading-tight tracking-tight text-ink"
-        >
-          Hey, I'm Arthur!
-        </h1>
-        <p class="text-lg">
-          I'm a software engineer at <b>American Express</b>, building the
-          internal tool that customer care teams use to help banking customers.
-        </p>
-        <p>
-          For five years I've shipped production web apps with <b>React</b> and <b>TypeScript</b>.
-          Now I build across the stack, with <b>Python</b>, <b>FastAPI</b>, <b>Java</b> and <b>SQL</b> behind the
-          interfaces.
-        </p>
-        <p class="text-muted">
-          Based in Miami. Off the clock, you'll find me at the gym, studying
-          French or deep in a book.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#experience" class="button-primary">See my experience</a>
-          <a href="/projects" class="button-secondary">
-            View projects <span aria-hidden="true">→</span>
-          </a>
+  <main>
+    <!-- Hero -->
+    <section class="py-20 md:py-32">
+      <div class="container-site grid items-center gap-12 md:grid-cols-12">
+        <div class="space-y-8 md:col-span-7">
+          <p class="eyebrow">Software engineer · Miami</p>
+          <h1 class="display">Hey, I'm Arthur!</h1>
+          <div class="max-w-xl space-y-5">
+            <p class="text-xl leading-relaxed">
+              I'm a software engineer at <b class="font-semibold">American Express</b>,
+              building the internal tool that customer care teams use to help
+              banking customers.
+            </p>
+            <p class="text-muted">
+              For five years I've shipped production web apps with React and
+              TypeScript. Now I build across the stack, with Python, FastAPI,
+              Java and SQL behind the interfaces.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#experience" class="button-primary">See my experience</a>
+            <a href="#projects" class="button-secondary">View projects</a>
+          </div>
+        </div>
+        <div class="md:col-span-5 md:justify-self-end">
+          <Image
+            src={portrait}
+            alt="Portrait of Arthur Henry."
+            class="aspect-square w-full max-w-[22.5rem] object-cover"
+            widths={[360, portrait.width]}
+            sizes="(min-width: 768px) 360px, 100vw"
+            loading="eager"
+          />
         </div>
       </div>
-      <div class="w-28 md:w-52 shrink-0">
-        <Image
-          src={portrait}
-          alt="Portrait of Arthur Henry."
-          class="rounded-xl border border-line"
-          widths={[224, portrait.width]}
-          sizes="(min-width: 768px) 208px, 112px"
-        />
-      </div>
-    </main>
+    </section>
 
-    <Section title="Experience" id="experience">
-      <div class="space-y-4">
+    <!-- About -->
+    <Section title="About" id="about" tone="surface" split>
+      <div class="space-y-5 text-lg">
+        <p>
+          I have a Bachelor's in Computer Science from the University of Central
+          Florida, and I've been building websites since high school.
+        </p>
+        <p>
+          I came up as a frontend engineer. Over the last few years I've moved
+          further down the stack: shipping Java services and end-to-end test
+          suites at work, and building Python and FastAPI backends of my own,
+          like <SectionLink href="https://askrafi.ai/" text="Ask Rafi" />, which
+          runs on AWS.
+        </p>
+        <p>
+          Lately I'm most interested in how AI agents fit into everyday
+          engineering, so I've been building agent skills and shared context
+          that help my team work faster.
+        </p>
+        <p class="text-muted">
+          Off the clock, you'll find me at the gym, studying French or deep in a
+          book.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
+        <div class="space-y-4">
+          <h3 class="eyebrow font-sans">What I'm doing now</h3>
+          <ul class="bullet-list">
+            <li>Building <SectionLink href="https://askrafi.ai/" text="Ask Rafi" /></li>
+            <li>
+              Going deeper on <SectionLink href="https://www.python.org/" text="Python" />
+            </li>
+            <li>Building skills for agents</li>
+            <li>
+              Reading <i>The Idiot</i> by <SectionLink
+                href="https://en.wikipedia.org/wiki/Elif_Batuman"
+                text="Elif Batuman"
+              />
+            </li>
+            <li>
+              Binging <SectionLink href="https://bigthink.com/" text="Big Think" /> videos
+              on YouTube
+            </li>
+            <li lang="fr">J'étudie le français</li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h3 class="eyebrow font-sans">Random facts</h3>
+          <ul class="bullet-list">
+            <li>I've been playing volleyball for almost 10 years</li>
+            <li>I enjoy reading books about personal development</li>
+            <li>I started building websites my sophomore year of high school</li>
+          </ul>
+        </div>
+        <div class="space-y-4 sm:col-span-2">
+          <h3 class="eyebrow font-sans">Tools</h3>
+          <ul class="bullet-list">
+            <li>
+              This website is hosted on <SectionLink
+                href="https://pages.cloudflare.com/"
+                text="Cloudflare Pages"
+              /> and is built with <SectionLink href="https://astro.build/" text="Astro" />
+            </li>
+            <li>
+              Coding: <SectionLink
+                href="https://code.visualstudio.com/"
+                text="Visual Studio Code"
+              /> with <SectionLink
+                href="https://github.com/rebelot/kanagawa.nvim/"
+                text="Kanagawa Theme"
+              /> and <SectionLink
+                href="https://philpl.gumroad.com/l/dank-mono/"
+                text="Dank Mono Font"
+              />
+            </li>
+            <li>Terminal: <SectionLink href="https://iterm2.com/" text="iTerm2" /></li>
+            <li>
+              Productivity and notes: <SectionLink
+                href="https://www.notion.so/"
+                text="Notion"
+              />
+            </li>
+            <li>
+              Music: <SectionLink href="https://music.apple.com/" text="Apple Music" />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Section>
+
+    <!-- Quote band -->
+    <section class="bg-ink py-24 text-page md:py-32">
+      <figure class="container-site max-w-4xl space-y-6 text-center">
+        <blockquote>
+          <p
+            class="font-serif text-3xl font-light italic leading-snug md:text-5xl"
+          >
+            “Sometimes what you don’t do is just as important as what you do.”
+          </p>
+        </blockquote>
+        <figcaption class="eyebrow text-page/60">Greg McKeown</figcaption>
+      </figure>
+    </section>
+
+    <!-- Experience -->
+    <Section title="Experience" id="experience" split>
+      <div class="space-y-14">
         {experience.map((job) => <ExperienceItem {...job} />)}
       </div>
-      <dl class="mt-6 space-y-3">
+      <dl class="mt-16 grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
         {
           skills.map(({ label, items }) => (
-            <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
-              <dt class="w-48 shrink-0 text-sm font-semibold text-muted">
-                {label}
-              </dt>
-              <dd class="text-sm">{items.join(", ")}</dd>
+            <div class="space-y-3">
+              <dt class="eyebrow">{label}</dt>
+              <dd class="space-y-1">
+                {items.map((item) => (
+                  <span class="block">{item}</span>
+                ))}
+              </dd>
             </div>
           ))
         }
       </dl>
     </Section>
 
-    <Section title="Recent projects">
-      <div class="space-y-4">
-        {featuredProjects.map((project) => <ProjectCard {...project} />)}
-      </div>
-      <a href="/projects" class="section-list-link mt-4 inline-block font-semibold">
+    <!-- Projects -->
+    <Section title="Recent projects" id="projects" tone="surface">
+      <a href="/projects" class="arrow-link" slot="aside">
         All projects <span aria-hidden="true">→</span>
       </a>
+      <div class="grid gap-6 md:grid-cols-3">
+        {featuredProjects.map((project) => <ProjectCard {...project} />)}
+      </div>
     </Section>
 
+    <!-- Recommendations -->
     <Section title="Recommendations">
-      <div class="space-y-4">
+      <div class="grid gap-14 md:grid-cols-2 md:gap-12">
         {
           recommendations.map((recommendation) => (
             <Recommendation {...recommendation} />
@@ -92,5 +202,36 @@ const featuredProjects = projects.filter((project) => !project.inactive);
         }
       </div>
     </Section>
-  </div>
+
+    <!-- Contact -->
+    <section id="contact" class="scroll-mt-4 border-t border-line py-24 md:py-32">
+      <div class="container-site max-w-3xl space-y-8 text-center">
+        <p class="eyebrow">Contact</p>
+        <h2 class="display">Let's talk.</h2>
+        <p class="mx-auto max-w-lg text-lg text-muted">
+          Whether it's a role, a project or a question about something I've
+          built, the best way to reach me is on LinkedIn.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <a
+            href="https://www.linkedin.com/in/arthurwhenry/"
+            class="button-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <LinkedInIcon class="h-4 w-4" />
+            Message me on LinkedIn
+          </a>
+          <a
+            href="https://github.com/ArthurWHenry"
+            class="button-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            See my GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 </Base>

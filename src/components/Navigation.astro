@@ -1,49 +1,51 @@
 ---
 import ExternalLinkIcon from "@/src/components/icons/ExternalLinkIcon.astro";
 
-const links = [
-  { href: "/", text: "Home" },
-  { href: "/about", text: "About" },
-  { href: "/projects", text: "Projects" },
-  {
-    href: "https://github.com/ArthurWHenry",
-    text: "GitHub",
-    target: "_blank",
-    external: true,
-  },
+// The home page holds every section, so most links jump to an anchor on it.
+// `activeOn` marks the link that matches a separate page.
+const links: {
+  href: string;
+  text: string;
+  activeOn?: string;
+  external?: boolean;
+}[] = [
+  { href: "/#about", text: "About" },
+  { href: "/#experience", text: "Experience" },
+  { href: "/#projects", text: "Projects", activeOn: "/projects" },
+  { href: "/#contact", text: "Contact" },
+  { href: "https://github.com/ArthurWHenry", text: "GitHub", external: true },
 ];
 
-// Normalize "/about/", "/about.html" and "/index.html" to the hrefs above.
+// Normalize "/projects/", "/projects.html" and "/index.html".
 const pathname =
   Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") ||
   "/";
 ---
-<nav aria-label="Main navigation" class="py-1">
-  <div class="flex flex-wrap gap-x-4 gap-y-2">
+<nav aria-label="Main navigation">
+  <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
     {
-      links.map(({ href, text, target, external }) => {
-        const isActive = pathname === href;
+      links.map(({ href, text, activeOn, external }) => {
+        const isActive = activeOn === pathname;
         return (
-          <a
-            class:list={[
-              isActive
-                ? "border-accent text-accent"
-                : "border-transparent text-ink hover:border-line",
-              "border-b-2 transition-colors duration-150 motion-reduce:transition-none flex items-center space-x-1 py-1",
-            ]}
-            aria-current={isActive ? "page" : undefined}
-            target={target ?? "_self"}
-            href={href}
-          >
-            <span>{text}</span>
-            {external && (
-              <div>
-                <ExternalLinkIcon />
-              </div>
-            )}
-          </a>
+          <li>
+            <a
+              class:list={[
+                isActive
+                  ? "text-ink decoration-ink"
+                  : "text-muted decoration-transparent hover:text-ink hover:decoration-ink/40",
+                "inline-flex items-center gap-1 underline decoration-1 underline-offset-[6px] transition-colors motion-reduce:transition-none",
+              ]}
+              aria-current={isActive ? "page" : undefined}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              {text}
+              {external && <ExternalLinkIcon />}
+            </a>
+          </li>
         );
       })
     }
-  </div>
+  </ul>
 </nav>

@@ -5,4 +5,4 @@ type Props = AboutLinkProps;
 
 const { href, text } = Astro.props;
 ---
-<a class="section-list-link" href={href} target="_blank">{text}</a>
+<a class="text-link" href={href} target="_blank" rel="noopener noreferrer">{text}</a>

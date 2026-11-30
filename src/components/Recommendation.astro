@@ -4,33 +4,39 @@ import type { RecommendationProps } from "@/src/types";
 type Props = RecommendationProps;
 
 const { body, name, title } = Astro.props;
-const [firstParagraph, secondParagraph, ...restOfBody] = body;
+const [lead, firstParagraph, ...restOfBody] = body;
 ---
-<div class="card" data-recommendation>
-  <div class="flex flex-col">
-    <span class="font-semibold text-ink">{name}</span>
-    <span class="text-sm text-muted">{title}</span>
-  </div>
-  <div class="space-y-3 pt-2">
-    <p class="text-ink">{firstParagraph}</p>
-    <p class="text-ink">{secondParagraph}</p>
+<figure class="flex flex-col gap-6 border-t border-ink pt-8" data-recommendation>
+  <blockquote class="space-y-4">
+    <p class="font-serif text-2xl font-light leading-snug">
+      “{lead}”
+    </p>
+    <p>{firstParagraph}</p>
     {
       restOfBody.map((paragraph) => (
-        <p class="text-ink" data-more hidden>
+        <p data-more hidden>
           {paragraph}
         </p>
       ))
     }
-  </div>
-  <button
-    type="button"
-    class="section-list-link text-accent mt-2"
-    aria-expanded="false"
-    data-toggle
-  >
-    Read more
-  </button>
-</div>
+  </blockquote>
+  {
+    restOfBody.length > 0 && (
+      <button
+        type="button"
+        class="arrow-link self-start"
+        aria-expanded="false"
+        data-toggle
+      >
+        Read more
+      </button>
+    )
+  }
+  <figcaption class="mt-auto">
+    <span class="block font-medium">{name}</span>
+    <span class="eyebrow">{title}</span>
+  </figcaption>
+</figure>
 
 <script>
   // The site's only client-side behaviour: show or hide the rest of a

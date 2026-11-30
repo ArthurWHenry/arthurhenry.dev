@@ -1,19 +1,22 @@
 ---
 import LinkedInIcon from "@/src/components/icons/LinkedInIcon.astro";
 ---
-<footer class="flex flex-col justify-center items-center border-t border-line pt-6 pb-2 space-y-2">
-  <div>
+<footer class="border-t border-line">
+  <div
+    class="container-site flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <div class="space-y-1">
+      <p class="font-serif text-xl">Arthur Henry</p>
+      <p class="text-sm text-muted">Made by Arthur Henry in Miami</p>
+    </div>
     <a
-      class="section-list-link inline-flex items-center gap-2 text-ink"
+      class="arrow-link"
       href="https://www.linkedin.com/in/arthurwhenry/"
       target="_blank"
       rel="noopener noreferrer"
     >
-      <LinkedInIcon class="h-5 w-5" />
-      <span>Connect on LinkedIn</span>
+      <LinkedInIcon class="h-4 w-4" />
+      Connect on LinkedIn
     </a>
-  </div>
-  <div>
-    <p class="text-sm text-muted">Made by Arthur Henry in Miami</p>
   </div>
 </footer>

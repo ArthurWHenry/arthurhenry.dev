@@ -2,11 +2,40 @@
 interface Props {
   title: string;
   id?: string;
+  /** "surface" gives the section the slightly darker full-width band. */
+  tone?: "page" | "surface";
+  /** Heading in a narrow left column with the content beside it. */
+  split?: boolean;
+  /** Use h1 when the section is the top of its own page. */
+  as?: "h1" | "h2";
 }
 
-const { title, id } = Astro.props;
+const { title, id, tone = "page", split = false, as: Heading = "h2" } =
+  Astro.props;
+const hasAside = Astro.slots.has("aside");
 ---
-<section id={id} class="scroll-mt-8">
-  <h2 class="section-secondary-header border-b border-line mb-4">{title}</h2>
-  <div><slot /></div>
+<section
+  id={id}
+  class:list={["scroll-mt-4 py-20 md:py-28", tone === "surface" && "bg-surface"]}
+>
+  <div
+    class:list={[
+      "container-site",
+      split && "grid gap-10 md:grid-cols-12 md:gap-12",
+    ]}
+  >
+    <div
+      class:list={[
+        split
+          ? "md:col-span-4"
+          : "mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-16",
+      ]}
+    >
+      <Heading class="section-title">{title}</Heading>
+      {hasAside && <slot name="aside" />}
+    </div>
+    <div class:list={[split && "md:col-span-8"]}>
+      <slot />
+    </div>
+  </div>
 </section>

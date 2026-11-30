@@ -2,10 +2,14 @@
 import Base from "@/src/layouts/Base.astro";
 ---
 <Base title="404: This page could not be found">
-  <main>
-    <h1 class="page-title">404</h1>
-    <p class="text-ink">
-      This page could not be found. <a href="/" class="section-list-link">Go home</a>
-    </p>
+  <main class="py-24 md:py-36">
+    <div class="container-site max-w-3xl space-y-8 text-center">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="display">Page not found.</h1>
+      <p class="text-lg text-muted">This page could not be found.</p>
+      <div class="pt-2">
+        <a href="/" class="button-primary">Go home</a>
+      </div>
+    </div>
   </main>
 </Base>
