@@ -1,0 +1,8 @@
+---
+import type { AboutLinkProps } from "@/src/types";
+
+type Props = AboutLinkProps;
+
+const { href, text } = Astro.props;
+---
+<a class="section-list-link" href={href} target="_blank">{text}</a>

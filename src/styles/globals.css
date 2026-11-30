@@ -5,6 +5,8 @@
 @layer base {
   body {
     @apply bg-white text-black dark:bg-black dark:text-white leading-[1.6];
+    font-family: "Archivo Variable", sans-serif;
+    font-style: normal;
   }
 
   a:focus-visible, button:focus-visible {

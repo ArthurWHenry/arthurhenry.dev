@@ -1,0 +1,66 @@
+---
+import "@fontsource-variable/archivo";
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
+import "@/src/styles/globals.css";
+
+import Footer from "@/src/components/Footer.astro";
+import Navigation from "@/src/components/Navigation.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+
+// Same tags next-seo's DefaultSeo and NextSeo produced on the Next.js site.
+const seo = {
+  url: "https://arthurhenry.dev/",
+  type: "website",
+  locale: "en_IE",
+  siteName: "Arthur Henry",
+};
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta property="og:url" content={seo.url} />
+    <meta property="og:type" content={seo.type} />
+    <meta property="og:locale" content={seo.locale} />
+    <meta property="og:site_name" content={seo.siteName} />
+    <meta name="robots" content="index,follow" />
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <title>{title}</title>
+    <link
+      rel="preload"
+      href={archivoLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div
+      class="min-h-screen bg-white dark:bg-black px-4 pt-8 pb-6 sm:px-6 md:pt-10"
+    >
+      <div class="mx-auto max-w-2xl">
+        <header class="space-y-4">
+          <div class="flex items-center justify-between space-x-4">
+            <a href="/">
+              <span class="text-2xl font-bold text-black dark:text-white">
+                Arthur Henry
+              </span>
+            </a>
+          </div>
+          <Navigation />
+        </header>
+        <div class="pt-6 pb-12"><slot /></div>
+        <Footer />
+      </div>
+    </div>
+  </body>
+</html>

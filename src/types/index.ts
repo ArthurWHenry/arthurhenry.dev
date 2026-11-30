@@ -18,7 +18,3 @@ export type RecommendationProps = {
   title: string;
 };
 
-export type SectionProps = {
-  title: string;
-  children: React.ReactNode;
-};
