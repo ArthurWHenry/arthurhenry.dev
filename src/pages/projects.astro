@@ -14,38 +14,43 @@ const earlierProjects = projects.filter((project) => project.earlier);
   title="Projects"
   description="Projects Arthur Henry has built, from full-stack FastAPI apps on AWS to native iOS and React web apps."
 >
-  <div class="flex flex-col gap-12">
-    <main>
-      <h1 class="page-title">Projects</h1>
-      <div class="space-y-4">
+  <main>
+    <Section title="Projects" as="h1">
+      <a href="/" class="arrow-link" slot="aside">
+        <span aria-hidden="true">←</span> Back home
+      </a>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {mainProjects.map((project) => <ProjectCard {...project} />)}
       </div>
-    </main>
-    <Section title="Earlier">
-      <ul class="divide-y divide-line">
+    </Section>
+
+    <Section title="Earlier" tone="surface" split>
+      <ul class="border-t border-ink">
         {
           earlierProjects.map(({ name, link, about, year }) => (
-            <li class="flex items-baseline justify-between gap-4 py-3">
-              <div>
-                {link ? (
-                  <a
-                    class="section-list-link font-semibold"
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {name}
-                  </a>
-                ) : (
-                  <span class="font-semibold">{name}</span>
-                )}
-                <span class="text-muted"> · {about}</span>
+            <li class="flex flex-col gap-1 border-b border-line py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <div class="space-y-1">
+                <p class="font-serif text-2xl font-light">
+                  {link ? (
+                    <a
+                      class="text-link"
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {name}
+                    </a>
+                  ) : (
+                    name
+                  )}
+                </p>
+                <p class="text-muted">{about}</p>
               </div>
-              <span class="shrink-0 text-sm text-muted">{year}</span>
+              <span class="eyebrow shrink-0">{year}</span>
             </li>
           ))
         }
       </ul>
     </Section>
-  </div>
+  </main>
 </Base>

@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 
 // Colors come from CSS variables in src/styles/globals.css, so the light
-// (beige and navy) and dark (black and navy) palettes share one set of names.
+// (off-white and black) and dark (black and off-white) palettes share one set
+// of names.
 const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 
 export default {
@@ -16,6 +17,13 @@ export default {
         line: token("line"),
         accent: token("accent"),
         "accent-soft": token("accent-soft"),
+      },
+      fontFamily: {
+        sans: ["Inter Variable", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["Fraunces Variable", "ui-serif", "Georgia", "serif"],
+      },
+      maxWidth: {
+        site: "76rem",
       },
     },
   },

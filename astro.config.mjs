@@ -10,4 +10,8 @@ export default defineConfig({
     format: "file",
   },
   trailingSlash: "never",
+  // About now lives on the home page; keep old /about links working.
+  redirects: {
+    "/about": "/#about",
+  },
 });

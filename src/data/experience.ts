@@ -21,6 +21,7 @@ export const experience: ExperienceProps[] = [
   {
     company: "Nielsen",
     role: "Software Engineer",
+    team: "Content Ratings",
     start: "Aug 2021",
     end: "Oct 2024",
     summary:
