@@ -67,7 +67,7 @@ export const projects: ProjectProps[] = [
     name: "localhand",
     inactive: true,
     earlier: true,
-    link: "https://localhand.vercel.app/",
+    link: "",
     about: "Hackathon project helping small businesses reach their community.",
     uses: ["React", "JavaScript"],
     year: 2020,

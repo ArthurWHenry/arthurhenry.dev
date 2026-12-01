@@ -108,7 +108,7 @@ const featuredProjects = projects.filter((project) => !project.inactive);
           <ul class="bullet-list">
             <li>I've been playing volleyball for almost 10 years</li>
             <li>I enjoy reading books about personal development</li>
-            <li>I started building websites my sophomore year of high school</li>
+            <li>I started building websites in my sophomore year of high school</li>
           </ul>
         </div>
         <div class="space-y-4 sm:col-span-2">
@@ -124,12 +124,12 @@ const featuredProjects = projects.filter((project) => !project.inactive);
               Coding: <SectionLink
                 href="https://code.visualstudio.com/"
                 text="Visual Studio Code"
-              /> with <SectionLink
+              /> with the <SectionLink
                 href="https://github.com/rebelot/kanagawa.nvim/"
-                text="Kanagawa Theme"
+                text="Kanagawa theme"
               /> and <SectionLink
                 href="https://philpl.gumroad.com/l/dank-mono/"
-                text="Dank Mono Font"
+                text="Dank Mono font"
               />
             </li>
             <li>Terminal: <SectionLink href="https://iterm2.com/" text="iTerm2" /></li>
@@ -194,7 +194,7 @@ const featuredProjects = projects.filter((project) => !project.inactive);
 
     <!-- Recommendations -->
     <Section title="Recommendations">
-      <div class="grid gap-14 md:grid-cols-2 md:gap-12">
+      <div class="grid gap-14 lg:grid-cols-3 lg:gap-10">
         {
           recommendations.map((recommendation) => (
             <Recommendation {...recommendation} />
