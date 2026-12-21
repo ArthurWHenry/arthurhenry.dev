@@ -2,15 +2,6 @@ import type { ProjectProps } from "@/src/types";
 
 export const projects: ProjectProps[] = [
   {
-    name: "Ask Rafi",
-    inactive: false,
-    link: "https://askrafi.ai/",
-    about:
-      "An AI assistant that critiques home design work for Home Design Academy students. I'm the engineer behind it: a FastAPI and PostgreSQL backend on AWS, passwordless email sign-in on an in-house auth layer, and a Next.js frontend.",
-    uses: ["Python", "FastAPI", "PostgreSQL", "AWS", "Next.js", "TypeScript"],
-    year: 2026,
-  },
-  {
     name: "Budget Helper",
     inactive: false,
     link: "https://budget-helper.pages.dev/",
